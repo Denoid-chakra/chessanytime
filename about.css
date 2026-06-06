@@ -1,0 +1,162 @@
+/* ===== ABOUT.CSS (ChessAnytime CAT) ===== */
+
+/* Mission split section */
+.mission-row {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 72px;
+  align-items: center;
+}
+.mission-text {
+  max-width: 540px;
+}
+.mission-visual .img-frame {
+  box-shadow: 0 12px 40px rgba(24,24,26,0.06);
+  border: 1px solid var(--line);
+}
+
+/* Stats */
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.about-stat {
+  padding: 32px 24px;
+  text-align: center;
+}
+.as-num {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--gold);
+  display: block;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.as-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--t2);
+}
+
+/* How it works */
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.how-card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+.how-num {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: var(--gold-lt);
+  line-height: 1;
+  opacity: 0.6;
+  margin-bottom: 20px;
+}
+.how-img-frame {
+  height: 180px;
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+}
+.how-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--t1);
+}
+.how-card p {
+  font-size: 0.875rem;
+  color: var(--t2);
+  line-height: 1.7;
+}
+
+/* Team Section */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.team-card {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.team-photo {
+  height: 220px;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.team-info {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  flex-grow: 1;
+}
+.team-info h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--t1);
+}
+.team-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.team-bio {
+  font-size: 0.82rem;
+  color: var(--t2);
+  line-height: 1.5;
+  margin: 6px 0 12px;
+}
+
+/* Values Grid */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+.value-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.value-icon {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+.value-item h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--t1);
+}
+.value-item p {
+  font-size: 0.9rem;
+  color: var(--t2);
+  line-height: 1.75;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .mission-row { grid-template-columns: 1fr; gap: 48px; }
+  .mission-text { max-width: 100%; text-align: center; }
+  .mission-visual { max-width: 520px; margin: 0 auto; width: 100%; }
+  .about-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .how-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .values-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .about-stats-grid { grid-template-columns: 1fr; }
+  .team-grid { grid-template-columns: 1fr; max-width: 320px; margin: 0 auto; }
+}

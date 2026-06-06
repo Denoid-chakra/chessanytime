@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tournament — ChessAnytime</title>
+  <meta name="description" content="Compete in live chess tournaments worldwide. Rapid, Blitz, Classical, and Bullet formats. Earn prizes and climb the global leaderboard." />
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="tournament.css" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-logo">♔</div>
+        <span class="brand-name">Chess<span>Anytime</span> <sup style="font-size:0.55rem;color:var(--gold);opacity:0.7;font-weight:700;letter-spacing:0.08em;">CAT</sup></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html"       class="nav-link">Home</a>
+        <a href="courses.html"     class="nav-link">Courses</a>
+        <a href="tournament.html"  class="nav-link active">Tournament</a>
+        <a href="about.html"       class="nav-link">About</a>
+      </nav>
+      <div class="nav-cta-group">
+        <button class="btn btn-ghost btn-sm">Sign In</button>
+        <button class="btn btn-cyan btn-sm">Get Started</button>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html"      class="nav-link">Home</a>
+    <a href="courses.html"    class="nav-link">Courses</a>
+    <a href="tournament.html" class="nav-link">Tournament</a>
+    <a href="about.html"      class="nav-link">About</a>
+    <div class="mobile-nav-actions">
+      <button class="btn btn-ghost btn-sm">Sign In</button>
+      <button class="btn btn-cyan btn-sm">Get Started</button>
+    </div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero t-hero">
+    <div class="t-hero-blob"></div>
+    <div class="container">
+      <div class="page-hero-tag"><div class="live-pill"><div class="live-dot"></div>48 Live Now</div></div>
+      <h1 class="page-hero-title">Chess <span class="gradient-text">Tournaments</span></h1>
+      <p class="page-hero-desc">
+        Battle against players worldwide. Compete in Rapid, Blitz, Classical and Bullet formats.
+        Earn prizes and climb the global leaderboard.
+      </p>
+      <div class="hero-chips">
+        <span class="chip">🏆 $25,000 Prize Pool</span>
+        <span class="chip">🌍 150+ Countries</span>
+        <span class="chip">⚡ Daily Events</span>
+      </div>
+    </div>
+    <div class="trophy-bg">🏆</div>
+  </section>
+
+  <!-- STATS BANNER -->
+  <div class="t-stats-banner">
+    <div class="container">
+      <div class="t-stats-grid">
+        <div class="t-stat reveal">
+          <span class="t-stat-n" data-target="48">0</span>
+          <span class="t-stat-l">Live Now</span>
+        </div>
+        <div class="t-stat reveal">
+          <span class="t-stat-n" data-target="12400">0</span>
+          <span class="t-stat-l">Players Today</span>
+        </div>
+        <div class="t-stat reveal">
+          <span class="t-stat-n" data-val="$25,000">$0</span>
+          <span class="t-stat-l">Prize Pool</span>
+        </div>
+        <div class="t-stat reveal">
+          <span class="t-stat-n" data-target="150">0</span>
+          <span class="t-stat-l">Countries</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: LIVE TOURNAMENTS -->
+  <section class="section section-sm" style="padding-top:64px;">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Happening Now</div>
+        <h2 class="section-title">Live Tournaments</h2>
+        <p class="section-desc">Jump in and spectate or join the action right now.</p>
+      </div>
+      <div class="live-grid" id="live-tournaments-grid"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SECTION: UPCOMING TOURNAMENTS -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Coming Soon</div>
+        <h2 class="section-title">Upcoming Events</h2>
+        <p class="section-desc">Register early to secure your spot. All skill levels welcome.</p>
+      </div>
+      <div class="upcoming-grid" id="upcoming-tournaments-grid"></div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- LEADERBOARD -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Rankings</div>
+        <h2 class="section-title">Global Leaderboard</h2>
+        <p class="section-desc">Top players ranked by tournament performance and rating.</p>
+      </div>
+
+      <div class="glass-card leaderboard-wrap">
+        <div class="lb-header">
+          <span>Rank</span>
+          <span>Player</span>
+          <span>Rating</span>
+          <span>Wins</span>
+          <span class="lb-country">Country</span>
+        </div>
+        <div id="lb-body">
+          <!-- Injected by tournament.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-glow"></div>
+        <div class="cta-inner">
+          <h2>Ready to Compete?</h2>
+          <p>Register for free and start climbing the ranks today. No rating required to join.</p>
+          <a href="#" class="btn btn-cyan btn-lg" onclick="toast('Signing up...')">Create Free Account</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="nav-brand">
+            <div class="brand-logo">♔</div>
+            <span class="brand-name">Chess<span>Anytime</span> <sup style="font-size:0.55rem;color:var(--gold);opacity:0.7;font-weight:700;letter-spacing:0.08em;">CAT</sup></span>
+          </a>
+          <p class="footer-tagline">The science-backed platform for chess mastery.</p>
+          <div class="footer-socials">
+            <a href="#" title="Twitter">𝕏</a><a href="#" title="Discord">💬</a>
+            <a href="#" title="YouTube">▶</a><a href="#" title="Instagram">📷</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <a href="courses.html">Courses</a><a href="#">Puzzles</a>
+          <a href="#">Openings</a><a href="#">Endgames</a>
+        </div>
+        <div class="footer-col">
+          <h4>Play</h4>
+          <a href="tournament.html">Tournaments</a><a href="#">Live Games</a>
+          <a href="#">Leaderboard</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a><a href="#">Blog</a>
+          <a href="#">Careers</a><a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ChessAnytime (CAT). All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script src="shared.js"></script>
+<script src="tournament.js"></script>
+</body>
+</html>

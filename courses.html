@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses — ChessAnytime</title>
+  <meta name="description" content="Browse Grandmaster-crafted chess courses. Openings, tactics, strategy, endgames for all levels. Start learning for free." />
+  <link rel="stylesheet" href="shared.css" />
+  <link rel="stylesheet" href="courses.css" />
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <div class="brand-logo">♔</div>
+        <span class="brand-name">Chess<span>Anytime</span> <sup style="font-size:0.55rem;color:var(--gold);opacity:0.7;font-weight:700;letter-spacing:0.08em;">CAT</sup></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html"       class="nav-link">Home</a>
+        <a href="courses.html"     class="nav-link active">Courses</a>
+        <a href="tournament.html"  class="nav-link">Tournament</a>
+        <a href="about.html"       class="nav-link">About</a>
+      </nav>
+      <div class="nav-cta-group">
+        <button class="btn btn-ghost btn-sm">Sign In</button>
+        <button class="btn btn-cyan btn-sm">Get Started</button>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html"      class="nav-link">Home</a>
+    <a href="courses.html"    class="nav-link">Courses</a>
+    <a href="tournament.html" class="nav-link">Tournament</a>
+    <a href="about.html"      class="nav-link">About</a>
+    <div class="mobile-nav-actions">
+      <button class="btn btn-ghost btn-sm">Sign In</button>
+      <button class="btn btn-cyan btn-sm">Get Started</button>
+    </div>
+  </div>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="ph-blob ph-blob-1"></div>
+    <div class="ph-blob ph-blob-2"></div>
+    <div class="container">
+      <div class="page-hero-tag"><span class="section-label">Chess Academy</span></div>
+      <h1 class="page-hero-title">Chess <span class="gradient-text">Courses</span></h1>
+      <p class="page-hero-desc">
+        Master openings, tactics, strategy and endgames with courses crafted by Grandmasters and International Masters.
+      </p>
+      <div class="hero-chips">
+        <span class="chip">📚 2,400+ lessons</span>
+        <span class="chip">♔ 150+ GMs</span>
+        <span class="chip">🌍 500K+ students</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER STICKY BAR -->
+  <div class="filter-bar-wrap" id="filter-bar">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-tabs" id="cat-tabs">
+          <button class="ftab active" data-cat="all">All</button>
+          <button class="ftab" data-cat="openings">Openings</button>
+          <button class="ftab" data-cat="tactics">Tactics</button>
+          <button class="ftab" data-cat="strategy">Strategy</button>
+          <button class="ftab" data-cat="endgames">Endgames</button>
+        </div>
+        <div class="filter-right">
+          <select class="f-select" id="level-sel">
+            <option value="all">All Levels</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+          <select class="f-select" id="sort-sel">
+            <option value="popular">Most Popular</option>
+            <option value="rating">Highest Rated</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COURSES GRID -->
+  <section class="section" style="padding-top:48px;">
+    <div class="container">
+      <div class="results-bar">
+        <span id="results-count">Showing 9 courses</span>
+        <div class="view-toggle">
+          <button class="vbtn active" id="vgrid" title="Grid view">⊞</button>
+          <button class="vbtn" id="vlist" title="List view">☰</button>
+        </div>
+      </div>
+      <div class="courses-grid" id="courses-grid">
+        <!-- Injected by courses.js -->
+      </div>
+      <div class="no-results" id="no-results" style="display:none;">
+        <div class="nr-icon">♟</div>
+        <h3>No courses found</h3>
+        <p>Try adjusting your filters.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PATH SECTION -->
+  <section class="section paths-section">
+    <div class="container">
+      <div class="section-header center">
+        <div class="section-label">Learning Paths</div>
+        <h2 class="section-title">Choose Your Journey</h2>
+        <p class="section-desc">Structured learning paths to take you from beginner to master level.</p>
+      </div>
+      <div class="paths-grid">
+        <div class="glass-card path-card reveal">
+          <div class="path-icon" style="background:rgba(0,230,118,0.12);color:#00e676;">🌱</div>
+          <h3>Beginner Path</h3>
+          <p>Learn the rules, basic tactics, and simple endgames. Perfect for brand new players.</p>
+          <ul class="path-steps">
+            <li>Chess Rules &amp; Notation</li>
+            <li>Basic Tactics</li>
+            <li>Simple Endgames</li>
+            <li>First Openings</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="margin-top:auto;">Start Path →</a>
+        </div>
+        <div class="glass-card path-card reveal" style="border-color:rgba(0,255,240,0.35);">
+          <div class="path-icon" style="background:rgba(0,255,240,0.1);color:var(--cyan);">⚡</div>
+          <h3>Intermediate Path</h3>
+          <p>Deepen your tactical vision, study positional chess, and master key endgames.</p>
+          <ul class="path-steps">
+            <li>Advanced Tactics</li>
+            <li>Positional Chess</li>
+            <li>Opening Repertoire</li>
+            <li>Rook Endgames</li>
+          </ul>
+          <a href="#" class="btn btn-cyan" style="margin-top:auto;">Start Path →</a>
+        </div>
+        <div class="glass-card path-card reveal">
+          <div class="path-icon" style="background:rgba(124,77,255,0.12);color:#7c4dff;">♛</div>
+          <h3>Advanced Path</h3>
+          <p>Compete at club and tournament level with deep strategic and tactical mastery.</p>
+          <ul class="path-steps">
+            <li>Complex Tactics</li>
+            <li>Deep Strategy</li>
+            <li>Opening Theory</li>
+            <li>Master Endgames</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="margin-top:auto;">Start Path →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-box reveal">
+        <div class="cta-glow"></div>
+        <div class="cta-inner">
+          <h2>Can't find what you need?</h2>
+          <p>Our AI will create a personalized course plan based on your goals and current level.</p>
+          <a href="#" class="btn btn-cyan btn-lg">Get My Personal Plan</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="nav-brand">
+            <div class="brand-logo">♔</div>
+            <span class="brand-name">Chess<span>Anytime</span> <sup style="font-size:0.55rem;color:var(--gold);opacity:0.7;font-weight:700;letter-spacing:0.08em;">CAT</sup></span>
+          </a>
+          <p class="footer-tagline">The science-backed platform for chess mastery.</p>
+          <div class="footer-socials">
+            <a href="#" title="Twitter">𝕏</a><a href="#" title="Discord">💬</a>
+            <a href="#" title="YouTube">▶</a><a href="#" title="Instagram">📷</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Learn</h4>
+          <a href="courses.html">Courses</a><a href="#">Puzzles</a>
+          <a href="#">Openings</a><a href="#">Endgames</a>
+        </div>
+        <div class="footer-col">
+          <h4>Play</h4>
+          <a href="tournament.html">Tournaments</a><a href="#">Live Games</a>
+          <a href="#">Leaderboard</a>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <a href="about.html">About</a><a href="#">Blog</a>
+          <a href="#">Careers</a><a href="#">Contact</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ChessAnytime (CAT). All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+<script src="shared.js"></script>
+<script src="courses.js"></script>
+</body>
+</html>

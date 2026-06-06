@@ -1,0 +1,426 @@
+/* ===== TOURNAMENT.CSS (ChessAnytime CAT) ===== */
+
+/* Hero Overrides */
+.t-hero {
+  position: relative;
+  background: var(--bg);
+}
+.t-hero-blob {
+  position: absolute;
+  width: 600px; height: 600px;
+  background: rgba(196, 124, 42, 0.05);
+  border-radius: 50%;
+  filter: blur(100px);
+  top: -200px; left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+}
+.trophy-bg {
+  position: absolute;
+  font-size: 16rem;
+  opacity: 0.03;
+  right: 5%; bottom: -5%;
+  font-weight: 900;
+  pointer-events: none;
+  color: var(--t1);
+}
+
+/* Stats Banner */
+.t-stats-banner {
+  background: var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 32px 0;
+}
+.t-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.t-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.t-stat-n {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+.t-stat-l {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--t2);
+}
+
+/* Live Tournaments Grid */
+.live-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 24px;
+}
+.main-live {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.live-banner-frame {
+  height: 280px;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.live-card-body {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.live-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.live-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--t1);
+}
+.live-desc {
+  font-size: 0.9rem;
+  color: var(--t2);
+  line-height: 1.6;
+}
+.live-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0;
+  margin: 8px 0;
+}
+.lm {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lm-l {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--t3);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.lm-v {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--t1);
+}
+.lm-v.cyan {
+  color: var(--gold);
+}
+.live-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Side List Rows */
+.live-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.live-row {
+  display: flex;
+  padding: 16px;
+  gap: 16px;
+  align-items: center;
+}
+.live-row-frame {
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+}
+.live-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex-grow: 1;
+}
+.lrow-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.live-row-info h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--t1);
+}
+.lrow-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: var(--t2);
+  font-weight: 500;
+}
+.lrow-meta .cyan {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* Upcoming Grid */
+.upcoming-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+}
+.upcoming-feature {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.upcoming-frame {
+  height: 240px;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.upcoming-body {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ub-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ub-prize {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+.upcoming-body h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--t1);
+}
+.upcoming-body > p {
+  font-size: 0.9rem;
+  color: var(--t2);
+  line-height: 1.6;
+}
+.ub-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  background: var(--bg-2);
+  padding: 16px 20px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+}
+.ubd {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+}
+.ubd-l {
+  color: var(--t3);
+  font-weight: 500;
+}
+.ubd-v {
+  color: var(--t1);
+  font-weight: 600;
+}
+.progress-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.prog-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--t2);
+}
+.prog-bar {
+  height: 6px;
+  background: var(--bg-3);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 3px;
+}
+
+/* Small Cards Grid */
+.upcoming-small-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.upc-sm {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.upc-frame {
+  height: 120px;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  border-bottom: 1px solid var(--line);
+}
+.upc-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-grow: 1;
+}
+.upc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.upc-prize {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+.upc-body h4 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--t1);
+  line-height: 1.3;
+}
+.upc-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--t3);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+/* Leaderboard */
+.leaderboard-wrap {
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.lb-header {
+  display: grid;
+  grid-template-columns: 80px 2.5fr 1fr 1fr 1.2fr;
+  padding: 16px 24px;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--line-2);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--t2);
+}
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 80px 2.5fr 1fr 1fr 1.2fr;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  transition: background var(--t);
+}
+.leaderboard-row:last-child {
+  border-bottom: none;
+}
+.leaderboard-row:hover {
+  background: var(--bg-2);
+}
+.rank-top {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--t2);
+}
+.rank-medal-1 { color: #D4AF37; font-size: 1.1rem; }
+.rank-medal-2 { color: #C0C0C0; font-size: 1.1rem; }
+.rank-medal-3 { color: #CD7F32; font-size: 1.1rem; }
+
+.player-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.player-avatar {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--bg-3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--t1);
+  border: 1px solid var(--line);
+}
+.player-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--t1);
+}
+.player-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: var(--gold-dim);
+  color: var(--gold);
+  padding: 1px 4px;
+  border-radius: 3px;
+  display: inline-block;
+  margin-top: 2px;
+}
+.rating-val {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--t1);
+}
+.wins-val {
+  font-size: 0.88rem;
+  color: var(--t2);
+  font-weight: 500;
+}
+.country-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--t2);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .live-grid { grid-template-columns: 1fr; gap: 32px; }
+  .upcoming-grid { grid-template-columns: 1fr; gap: 32px; }
+  .upcoming-feature { max-width: 600px; margin: 0 auto; width: 100%; }
+  .upcoming-small-grid { max-width: 600px; margin: 0 auto; width: 100%; }
+}
+@media (max-width: 768px) {
+  .t-stats-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .lb-header, .leaderboard-row {
+    grid-template-columns: 60px 2.5fr 1fr 1fr;
+  }
+  .lb-country, .country-cell { display: none; }
+}
+@media (max-width: 480px) {
+  .t-stats-grid { grid-template-columns: 1fr; }
+  .live-row { flex-direction: column; align-items: flex-start; }
+  .live-row-frame { width: 100%; height: 160px; }
+  .upcoming-small-grid { grid-template-columns: 1fr; }
+  .lb-header, .leaderboard-row {
+    grid-template-columns: 50px 2.5fr 1.2fr;
+  }
+  .wins-val, .lb-header span:nth-child(4) { display: none; }
+}
