@@ -87,6 +87,23 @@
     </div>
   </div>
 
+
+  <!-- SECTION: LICHESS CLUB EVENTS -->
+  <section class="section section-sm" style="padding-top:64px; border-bottom: 1px solid var(--line);">
+    <div class="bg-watermark wm-tr">♛</div>
+    <div class="bg-watermark wm-bl">♞</div>
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Lichess Official Club</div>
+        <h2 class="section-title">Lichess Team Tournaments</h2>
+        <p class="section-desc">Active, upcoming, and recent events hosted on our official Lichess Team page.</p>
+      </div>
+      <div id="lichess-team-events">
+        <!-- Injected by tournament.js -->
+      </div>
+    </div>
+  </section>
+
   <!-- SECTION: LIVE TOURNAMENTS -->
   <section class="section section-sm" style="padding-top:64px;">
     <div class="container">
@@ -126,12 +143,18 @@
   <!-- LEADERBOARD -->
   <section class="section">
     <div class="container">
-      <div class="section-header">
+      <div class="section-header" style="margin-bottom: 32px;">
         <div class="bg-watermark wm-tr">♚</div>
         <div class="bg-watermark wm-bl">♜</div>
-        <div class="section-label">Rankings</div>
-        <h2 class="section-title">Global Leaderboard</h2>
-        <p class="section-desc">Top players ranked by tournament performance and rating.</p>
+        <div class="section-label">Leaderboard</div>
+        <h2 class="section-title">Leaderboard</h2>
+        <p class="section-desc" id="lb-desc">Top players ranked by tournament performance and blitz rating.</p>
+      </div>
+
+      <!-- Leaderboard Tabs Toggle -->
+      <div class="leaderboard-toggle-wrap">
+        <button class="lb-toggle-btn active" id="lb-toggle-global">Global</button>
+        <button class="lb-toggle-btn" id="lb-toggle-team">Team</button>
       </div>
 
       <div class="glass-card leaderboard-wrap">
@@ -147,6 +170,7 @@
           <!-- Injected by tournament.js -->
         </div>
       </div>
+      <div id="lb-more-wrap" class="lichess-more-wrap"></div>
     </div>
   </section>
 

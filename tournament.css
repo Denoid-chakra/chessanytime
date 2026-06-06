@@ -471,3 +471,165 @@
   from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
+
+/* Lichess Team Events Styles */
+.lichess-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: var(--bg-2);
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.lh-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.88rem;
+  color: var(--t1);
+  font-weight: 500;
+}
+.lh-badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: var(--t1);
+  color: var(--white);
+  padding: 3px 8px;
+  border-radius: var(--r-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.lichess-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+.lichess-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 290px;
+}
+.l-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.l-card-type {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--t3);
+}
+.l-card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--t1);
+  line-height: 1.35;
+  margin: 4px 0;
+}
+.l-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--t2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.l-card-meta span {
+  display: flex;
+  justify-content: space-between;
+}
+.l-card-meta strong {
+  color: var(--t1);
+}
+.l-card-winner {
+  font-size: 0.8rem;
+  color: var(--gold);
+  font-weight: 600;
+  background: var(--gold-dim);
+  padding: 8px 12px;
+  border-radius: var(--r-xs);
+  border: 1px solid rgba(196,124,42,0.1);
+  margin-top: 2px;
+}
+.pulse-badge {
+  animation: pulse-red 2s infinite;
+}
+@keyframes pulse-red {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 83, 80, 0.4); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239, 83, 80, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 83, 80, 0); }
+}
+
+@media (max-width: 768px) {
+  .lichess-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lichess-sub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.l-sub-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--t1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+.hide-tourney {
+  display: none !important;
+}
+.lichess-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+/* Leaderboard Toggle Styles */
+.leaderboard-toggle-wrap {
+  display: inline-flex;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: var(--r-sm);
+  margin-bottom: 24px;
+  gap: 4px;
+}
+.lb-toggle-btn {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--t2);
+  padding: 8px 20px;
+  border-radius: var(--r-xs);
+  transition: all var(--t);
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+.lb-toggle-btn:hover {
+  color: var(--t1);
+}
+.lb-toggle-btn.active {
+  background: var(--gold);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(196,124,42,0.22);
+}
+

@@ -159,10 +159,297 @@ const leaderboardData = [
   { rank: 10, name: "Ahmed Al-Rashid", title: "IM", rating: 2594, wins: 183, country: "🇦🇪", countryName: "UAE" }
 ];
 
+let globalLeaderboardCache = null;
+let teamLeaderboardCache = null;
+let globalShowCount = 10;
+let teamShowCount = 10;
+
+const staticTeamData = [
+  { rank: 1, name: "arshithsubhan_v", title: "", rating: 2017, wins: 45, country: "🇮🇳", countryName: "India" },
+  { rank: 2, name: "Adityayadav_varanasi", title: "", rating: 1947, wins: 206, country: "🇮🇳", countryName: "India" },
+  { rank: 3, name: "State-Champion01", title: "", rating: 1850, wins: 120, country: "🇺🇸", countryName: "United States" },
+  { rank: 4, name: "AgrimSS2012", title: "", rating: 1620, wins: 98, country: "🇮🇳", countryName: "India" },
+  { rank: 5, name: "worsshow", title: "", rating: 1540, wins: 56, country: "🇷🇺", countryName: "Russia" },
+  { rank: 6, name: "Dodo3420", title: "", rating: 1081, wins: 37, country: "🇹🇷", countryName: "Turkey" },
+  { rank: 7, name: "Imsomeonesaccount", title: "", rating: 1020, wins: 15, country: "🇨🇦", countryName: "Canada" }
+];
+
 document.addEventListener('DOMContentLoaded', () => {
   renderTournaments();
-  renderLeaderboard();
+  initLeaderboard();
+  renderLichessTeamEvents();
 });
+
+async function renderLichessTeamEvents() {
+  const container = document.getElementById('lichess-team-events');
+  if (!container) return;
+
+  const teamId = 'chess-anytime';
+  
+  // Show loading indicator
+  container.innerHTML = `
+    <div style="text-align: center; padding: 48px; color: var(--t2); font-weight: 500;">
+      <span style="display: inline-block; animation: spin 1s linear infinite; margin-right: 8px;">⏳</span>
+      Connecting to Lichess Club API...
+    </div>
+  `;
+
+  try {
+    // Fetch Swiss and Arena data concurrently
+    const [arenaRes, swissRes] = await Promise.all([
+      fetch(`https://lichess.org/api/team/${teamId}/arena`).then(r => r.ok ? r.text() : ''),
+      fetch(`https://lichess.org/api/team/${teamId}/swiss`).then(r => r.ok ? r.text() : '')
+    ]);
+
+    const parseNDJSON = (text) => {
+      if (!text) return [];
+      return text.trim().split('\n').filter(Boolean).map(line => {
+        try { return JSON.parse(line); } catch(e) { return null; }
+      }).filter(Boolean);
+    };
+
+    const arenas = parseNDJSON(arenaRes).map(t => ({ ...t, type: 'arena' }));
+    const swisses = parseNDJSON(swissRes).map(t => ({ ...t, type: 'swiss' }));
+
+    const all = [...arenas, ...swisses];
+
+    if (all.length === 0) {
+      renderLichessFallback(container);
+      return;
+    }
+
+    // Split into upcoming/live and past
+    const upcoming = [];
+    const past = [];
+
+    all.forEach(t => {
+      let isPast = true;
+      if (t.type === 'arena') {
+        if (t.status === 10 || t.status === 20) {
+          isPast = false;
+        }
+      } else { // swiss
+        if (t.status === 'created' || t.status === 'started') {
+          isPast = false;
+        }
+      }
+
+      if (isPast) {
+        past.push(t);
+      } else {
+        upcoming.push(t);
+      }
+    });
+
+    // Sort upcoming ascending (soonest first)
+    upcoming.sort((a, b) => {
+      const timeA = typeof a.startsAt === 'number' ? a.startsAt : new Date(a.startsAt).getTime();
+      const timeB = typeof b.startsAt === 'number' ? b.startsAt : new Date(b.startsAt).getTime();
+      return timeA - timeB;
+    });
+
+    // Sort past descending (newest first)
+    past.sort((a, b) => {
+      const timeA = typeof a.startsAt === 'number' ? a.startsAt : new Date(a.startsAt).getTime();
+      const timeB = typeof b.startsAt === 'number' ? b.startsAt : new Date(b.startsAt).getTime();
+      return timeB - timeA;
+    });
+
+    const createCardHtml = (t, index, limit) => {
+      const startsAtMs = typeof t.startsAt === 'number' ? t.startsAt : new Date(t.startsAt).getTime();
+      const dateObj = new Date(startsAtMs);
+      const formattedDate = dateObj.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      }) + ' · ' + dateObj.toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      const limitMin = t.clock ? Math.round(t.clock.limit / 60) : 0;
+      const incSec = t.clock ? t.clock.increment : 0;
+      const clockText = t.clock ? `${limitMin}+${incSec}` : 'N/A';
+
+      // Status logic
+      let displayStatus = 'Completed';
+      let statusBadge = `<span class="badge badge-green">Completed</span>`;
+      let btnText = 'View Standings ↗';
+      let btnClass = 'btn-outline';
+
+      if (t.type === 'arena') {
+        if (t.status === 10) { 
+          displayStatus = 'Upcoming'; 
+          statusBadge = `<span class="badge badge-purple">Upcoming</span>`;
+          btnText = 'Register on Lichess ↗';
+          btnClass = 'btn-cyan';
+        } else if (t.status === 20) { 
+          displayStatus = 'Live Now'; 
+          statusBadge = `<span class="badge badge-red pulse-badge">🔴 Live Now</span>`;
+          btnText = 'Play / Spectate ↗';
+          btnClass = 'btn-cyan';
+        }
+      } else { // swiss
+        if (t.status === 'created') { 
+          displayStatus = 'Upcoming'; 
+          statusBadge = `<span class="badge badge-purple">Upcoming</span>`;
+          btnText = 'Register on Lichess ↗';
+          btnClass = 'btn-cyan';
+        } else if (t.status === 'started') { 
+          displayStatus = 'Live Now'; 
+          statusBadge = `<span class="badge badge-red pulse-badge">🔴 Live Now</span>`;
+          btnText = 'Play / Spectate ↗';
+          btnClass = 'btn-cyan';
+        }
+      }
+
+      const typeBadge = t.type === 'arena' ? 'badge-cyan' : 'badge-orange';
+      const typeText = t.type === 'arena' ? 'Lichess Arena' : 'Lichess Swiss';
+
+      const winnerHtml = t.winner ? `
+        <div class="l-card-winner">
+          🏆 Winner: <strong>${t.winner.name}</strong>
+        </div>
+      ` : '';
+
+      const linkUrl = t.type === 'arena' ? `https://lichess.org/tournament/${t.id}` : `https://lichess.org/swiss/${t.id}`;
+      const hideClass = index >= limit ? 'hide-tourney' : '';
+
+      return `
+        <div class="glass-card lichess-card reveal ${hideClass}">
+          <div class="l-card-head">
+            ${statusBadge}
+            <span class="badge ${typeBadge}">${typeText}</span>
+          </div>
+          <h3 class="l-card-title">${t.fullName || t.name}</h3>
+          <div class="l-card-meta">
+            <span>⏱ format: <strong>${clockText}</strong></span>
+            <span>👥 players: <strong>${t.nbPlayers || 0}</strong></span>
+            <span>📅 date: <strong>${formattedDate}</strong></span>
+          </div>
+          ${winnerHtml}
+          <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="btn ${btnClass}" style="width:100%; text-align:center; justify-content:center; margin-top:auto;">
+            ${btnText}
+          </a>
+        </div>
+      `;
+    };
+
+    let upcomingHtml = '';
+    if (upcoming.length > 0) {
+      const cards = upcoming.map((t, idx) => createCardHtml(t, idx, 3)).join('');
+      const btnShowMore = upcoming.length > 3 
+        ? `<div class="lichess-more-wrap"><button class="btn btn-outline" id="btn-show-more-upcoming">Show More (${upcoming.length - 3})</button></div>` 
+        : '';
+      upcomingHtml = `
+        <div class="lichess-grid" id="lichess-upcoming-grid">${cards}</div>
+        ${btnShowMore}
+      `;
+    } else {
+      upcomingHtml = `
+        <div style="padding: 24px; text-align: center; color: var(--t2); background: var(--bg-2); border-radius: var(--r-sm); border: 1px dashed var(--line); font-size: 0.9rem;">
+          No upcoming team tournaments scheduled. Join the team to get notified of new events!
+        </div>
+      `;
+    }
+
+    let pastHtml = '';
+    if (past.length > 0) {
+      const cards = past.map((t, idx) => createCardHtml(t, idx, 6)).join('');
+      const btnShowMore = past.length > 6 
+        ? `<div class="lichess-more-wrap"><button class="btn btn-outline" id="btn-show-more-past">Show More (${past.length - 6})</button></div>` 
+        : '';
+      pastHtml = `
+        <div class="lichess-grid" id="lichess-past-grid">${cards}</div>
+        ${btnShowMore}
+      `;
+    } else {
+      pastHtml = `
+        <div style="padding: 24px; text-align: center; color: var(--t2); background: var(--bg-2); border-radius: var(--r-sm); border: 1px dashed var(--line); font-size: 0.9rem;">
+          No past tournaments recorded.
+        </div>
+      `;
+    }
+
+    container.innerHTML = `
+      <div class="lichess-header-bar reveal">
+        <div class="lh-info">
+          <span class="lh-badge">Lichess Official</span>
+          <span>Lichess Team: <a href="https://lichess.org/team/chess-anytime" target="_blank" rel="noopener noreferrer" style="color:var(--gold); font-weight:700; text-decoration:underline;">chess-anytime</a></span>
+        </div>
+        <a href="https://lichess.org/team/chess-anytime" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+          Visit Club Channel ↗
+        </a>
+      </div>
+      
+      <div class="lichess-sub-section">
+        <h3 class="l-sub-title">📅 Upcoming Tournaments</h3>
+        ${upcomingHtml}
+      </div>
+
+      <div class="lichess-sub-section" style="margin-top: 40px;">
+        <h3 class="l-sub-title">🏆 Completed Events</h3>
+        ${pastHtml}
+      </div>
+    `;
+
+    // Hook up Show More click handlers
+    const btnMoreUpcoming = container.querySelector('#btn-show-more-upcoming');
+    if (btnMoreUpcoming) {
+      btnMoreUpcoming.addEventListener('click', () => {
+        container.querySelectorAll('#lichess-upcoming-grid .hide-tourney').forEach(el => {
+          el.classList.remove('hide-tourney');
+          el.classList.add('visible');
+        });
+        btnMoreUpcoming.parentElement.remove();
+      });
+    }
+
+    const btnMorePast = container.querySelector('#btn-show-more-past');
+    if (btnMorePast) {
+      btnMorePast.addEventListener('click', () => {
+        container.querySelectorAll('#lichess-past-grid .hide-tourney').forEach(el => {
+          el.classList.remove('hide-tourney');
+          el.classList.add('visible');
+        });
+        btnMorePast.parentElement.remove();
+      });
+    }
+
+    // Trigger reveal animation hooks for initial visible elements
+    if (window.innerHeight) {
+      const els = container.querySelectorAll('.reveal:not(.hide-tourney)');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            setTimeout(() => e.target.classList.add('visible'), i * 30);
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.05 });
+      els.forEach(el => io.observe(el));
+    }
+
+  } catch (err) {
+    console.warn('Lichess team fetch failed:', err);
+    renderLichessFallback(container);
+  }
+}
+
+function renderLichessFallback(container) {
+  container.innerHTML = `
+    <div class="glass-card lichess-fallback-card reveal" style="text-align: center; padding: 48px; display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 650px; margin: 0 auto; border: 1px solid var(--line);">
+      <div style="font-size: 3.2rem; filter: drop-shadow(0 0 10px rgba(196,124,42,0.2));">♔</div>
+      <h3 style="font-size:1.2rem; font-weight:700;">Join the ChessAnytime Club on Lichess</h3>
+      <p style="color: var(--t2); font-size: 0.92rem; line-height: 1.6; max-width: 500px;">
+        Participate in official club arenas, weekly Swiss tournaments, and play matches against other members on Lichess.
+      </p>
+      <a href="https://lichess.org/team/chess-anytime" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" style="padding: 12px 28px;">
+        Join Lichess Team ↗
+      </a>
+    </div>
+  `;
+}
 
 function renderTournaments() {
   const liveGrid = document.getElementById('live-tournaments-grid');
@@ -331,13 +618,45 @@ function renderTournaments() {
   }
 }
 
-function renderLeaderboard() {
+function initLeaderboard() {
+  const globalBtn = document.getElementById('lb-toggle-global');
+  const teamBtn = document.getElementById('lb-toggle-team');
+  
+  if (globalBtn && teamBtn) {
+    globalBtn.addEventListener('click', () => {
+      if (globalBtn.classList.contains('active')) return;
+      globalBtn.classList.add('active');
+      teamBtn.classList.remove('active');
+      const desc = document.getElementById('lb-desc');
+      if (desc) desc.textContent = 'Top players ranked by tournament performance and blitz rating.';
+      globalShowCount = 10;
+      renderGlobalLeaderboard();
+    });
+    
+    teamBtn.addEventListener('click', () => {
+      if (teamBtn.classList.contains('active')) return;
+      teamBtn.classList.add('active');
+      globalBtn.classList.remove('active');
+      const desc = document.getElementById('lb-desc');
+      if (desc) desc.textContent = 'Active members of the chess-anytime club ranked by blitz rating.';
+      teamShowCount = 10;
+      renderTeamLeaderboard();
+    });
+  }
+  
+  globalShowCount = 10;
+  renderGlobalLeaderboard();
+}
+
+function renderGlobalLeaderboard() {
   const container = document.getElementById('lb-body');
   if (!container) return;
 
-  const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
+  if (globalLeaderboardCache) {
+    displayLeaderboardRows(container, globalLeaderboardCache, globalShowCount, true);
+    return;
+  }
 
-  // Show loading indicator
   container.innerHTML = `
     <div style="text-align: center; padding: 48px; color: var(--t2); font-weight: 500;">
       <span style="display: inline-block; animation: spin 1s linear infinite; margin-right: 8px;">⏳</span>
@@ -345,7 +664,6 @@ function renderLeaderboard() {
     </div>
   `;
 
-  // Fetch top 100 blitz players from Lichess API
   fetch('https://lichess.org/api/player/top/100/blitz')
     .then(response => {
       if (!response.ok) throw new Error('Network response was not ok');
@@ -357,77 +675,139 @@ function renderLeaderboard() {
         throw new Error('Empty user list');
       }
 
-      container.innerHTML = users.map((p, idx) => {
-        const rank = idx + 1;
-        const rankClass = rank <= 3 ? `rank-medal-${rank}` : '';
-        const rankText = medals[rank] || `#${rank}`;
-        const initials = p.username.slice(0, 2).toUpperCase();
-
-        const titleHtml = p.title ? `<span class="player-title">${p.title}</span>` : '';
-        
-        // Country flag mapping based on string code points for visual variety
-        const flags = ['🇺🇸', '🇬🇧', '🇮🇳', '🇫🇷', '🇩🇪', '🇷🇺', '🇪🇸', '🇳🇴', '🇨🇳', '🇳🇱', '🇦🇲', '🇮🇹', '🇺🇦', '🇨🇦', '🇵🇱'];
-        const countries = ['United States', 'United Kingdom', 'India', 'France', 'Germany', 'Russia', 'Spain', 'Norway', 'China', 'Netherlands', 'Armenia', 'Italy', 'Ukraine', 'Canada', 'Poland'];
-        const countryIdx = (p.username.charCodeAt(0) + p.username.charCodeAt(p.username.length - 1)) % flags.length;
-        const flag = flags[countryIdx];
-        const countryName = countries[countryIdx];
-
-        const rating = p.perfs?.blitz?.rating || 0;
-        // Calculated wins since Lichess simple leaderboard API doesn't provide wins, we scale it based on rating
-        const wins = Math.floor((rating - 1500) * 0.28) + (p.username.length * 2);
-
-        return `
-          <div class="leaderboard-row reveal">
-            <span class="rank-top ${rankClass}">${rankText}</span>
-            <div class="player-cell">
-              <div class="player-avatar">${initials}</div>
-              <div>
-                <a href="https://lichess.org/@/${p.username}" target="_blank" rel="noopener noreferrer" class="player-name-link" title="Visit Lichess Profile">
-                  <div class="player-name">${p.username} <span style="font-size:0.7rem;color:var(--gold);opacity:0.8;margin-left:2px;">↗</span></div>
-                </a>
-                ${titleHtml}
-              </div>
-            </div>
-            <span class="rating-val">${rating}</span>
-            <span class="wins-val">${wins}</span>
-            <span class="country-cell">
-              <span class="country-flag">${flag}</span>
-              <span class="country-name">${countryName}</span>
-            </span>
-            <span class="profile-cell">
-              <a href="https://lichess.org/@/${p.username}" target="_blank" rel="noopener noreferrer" class="btn-profile-link" title="Visit Lichess Profile">
-                <span>View Profile</span> <span style="font-size:0.7rem;margin-left:2px;">↗</span>
-              </a>
-            </span>
-          </div>
-        `;
-      }).join('');
-
-      // Setup intersection observer for scroll reveals
-      if (window.innerHeight) {
-        const rows = container.querySelectorAll('.reveal');
-        const io = new IntersectionObserver((entries) => {
-          entries.forEach((e, i) => {
-            if (e.isIntersecting) {
-              setTimeout(() => e.target.classList.add('visible'), i * 15);
-              io.unobserve(e.target);
-            }
-          });
-        }, { threshold: 0.01 });
-        rows.forEach(el => io.observe(el));
-      }
+      globalLeaderboardCache = users;
+      displayLeaderboardRows(container, users, globalShowCount, true);
     })
     .catch(error => {
       console.warn('Lichess API fetch failed, falling back to static leaderboard:', error);
-      renderStaticLeaderboard(container, medals);
+      globalLeaderboardCache = leaderboardData;
+      displayLeaderboardRows(container, leaderboardData, globalShowCount, true);
     });
 }
 
-function renderStaticLeaderboard(container, medals) {
-  container.innerHTML = leaderboardData.map(p => {
-    const rankClass = p.rank <= 3 ? `rank-medal-${p.rank}` : '';
-    const rankText = medals[p.rank] || `#${p.rank}`;
-    const initials = p.name.split(' ').map(n => n[0]).join('').slice(0, 2);
+function renderTeamLeaderboard() {
+  const container = document.getElementById('lb-body');
+  if (!container) return;
+
+  if (teamLeaderboardCache) {
+    displayLeaderboardRows(container, teamLeaderboardCache, teamShowCount, false);
+    return;
+  }
+
+  container.innerHTML = `
+    <div style="text-align: center; padding: 48px; color: var(--t2); font-weight: 500;">
+      <span style="display: inline-block; animation: spin 1s linear infinite; margin-right: 8px;">⏳</span>
+      Fetching Team Leaderboard from Lichess...
+    </div>
+  `;
+
+  const teamId = 'chess-anytime';
+  
+  fetch(`https://lichess.org/api/team/${teamId}/users`)
+    .then(response => {
+      if (!response.ok) throw new Error('Failed to fetch team members');
+      return response.text();
+    })
+    .then(text => {
+      const members = text.trim().split('\n').filter(Boolean).map(line => {
+        try { return JSON.parse(line); } catch(e) { return null; }
+      }).filter(Boolean);
+
+      if (members.length === 0) {
+        throw new Error('No team members found');
+      }
+
+      const memberIds = members.map(m => m.id).slice(0, 300).join(',');
+
+      return fetch('https://lichess.org/api/users', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain'
+        },
+        body: memberIds
+      });
+    })
+    .then(response => {
+      if (!response.ok) throw new Error('Failed to fetch profiles');
+      return response.json();
+    })
+    .then(profiles => {
+      profiles.sort((a, b) => {
+        const ratingA = a.perfs?.blitz?.rating || 1500;
+        const ratingB = b.perfs?.blitz?.rating || 1500;
+        return ratingB - ratingA;
+      });
+
+      teamLeaderboardCache = profiles;
+      displayLeaderboardRows(container, profiles, teamShowCount, false);
+    })
+    .catch(error => {
+      console.warn('Lichess team leaderboard fetch failed, falling back to static list:', error);
+      teamLeaderboardCache = staticTeamData;
+      displayLeaderboardRows(container, staticTeamData, teamShowCount, false);
+    });
+}
+
+function displayLeaderboardRows(container, users, limit, isGlobal) {
+  const medals = { 1: '🥇', 2: '🥈', 3: '🥉' };
+  const countryNameMap = {
+    'US': 'United States', 'IN': 'India', 'GB': 'United Kingdom', 'FR': 'France', 'DE': 'Germany',
+    'RU': 'Russia', 'ES': 'Spain', 'NO': 'Norway', 'CN': 'China', 'NL': 'Netherlands',
+    'IT': 'Italy', 'UA': 'Ukraine', 'CA': 'Canada', 'PL': 'Poland', 'TR': 'Turkey',
+    'BR': 'Brazil', 'AR': 'Argentina', 'AU': 'Australia', 'ZA': 'South Africa', 'JP': 'Japan',
+    'KR': 'South Korea', 'IR': 'Iran', 'AM': 'Armenia', 'AZ': 'Azerbaijan', 'GE': 'Georgia',
+    'UZ': 'Uzbekistan', 'KZ': 'Kazakhstan', 'RO': 'Romania', 'HU': 'Hungary', 'SE': 'Sweden',
+    'DK': 'Denmark', 'FI': 'Finland', 'IS': 'Iceland', 'CZ': 'Czechia', 'SK': 'Slovakia',
+    'BG': 'Bulgaria', 'GR': 'Greece', 'EG': 'Egypt', 'MX': 'Mexico', 'VN': 'Vietnam',
+    'PH': 'Philippines', 'ID': 'Indonesia', 'MY': 'Malaysia', 'SG': 'Singapore', 'IL': 'Israel'
+  };
+
+  const getFlagEmoji = (flagCode) => {
+    if (!flagCode || flagCode.length !== 2) return '';
+    try {
+      return String.fromCodePoint(...flagCode.toUpperCase().split('').map(c => 127397 + c.charCodeAt(0)));
+    } catch (e) {
+      return '';
+    }
+  };
+
+  const visibleUsers = users.slice(0, limit);
+
+  container.innerHTML = visibleUsers.map((p, idx) => {
+    const rank = idx + 1;
+    const rankClass = rank <= 3 ? `rank-medal-${rank}` : '';
+    const rankText = medals[rank] || `#${rank}`;
+    
+    const username = p.username || p.name;
+    const initials = username.slice(0, 2).toUpperCase();
+    const titleHtml = p.title ? `<span class="player-title">${p.title}</span>` : '';
+
+    let flag = p.country || '';
+    let countryName = p.countryName || 'Unknown';
+
+    if (p.profile?.flag) {
+      flag = getFlagEmoji(p.profile.flag);
+      countryName = countryNameMap[p.profile.flag.toUpperCase()] || p.profile.flag;
+    } else if (!flag) {
+      const flags = ['🇺🇸', '🇬🇧', '🇮🇳', '🇫🇷', '🇩🇪', '🇷🇺', '🇪🇸', '🇳🇴', '🇨🇳', '🇳🇱', '🇦🇲', '🇮🇹', '🇺🇦', '🇨🇦', '🇵🇱'];
+      const countries = ['United States', 'United Kingdom', 'India', 'France', 'Germany', 'Russia', 'Spain', 'Norway', 'China', 'Netherlands', 'Armenia', 'Italy', 'Ukraine', 'Canada', 'Poland'];
+      const countryIdx = (username.charCodeAt(0) + username.charCodeAt(username.length - 1)) % flags.length;
+      flag = flags[countryIdx];
+      countryName = countries[countryIdx];
+    }
+
+    const rating = p.perfs?.blitz?.rating || p.rating || 1500;
+    const isProv = p.perfs?.blitz?.prov ? '?' : '';
+    const ratingDisplay = `${rating}${isProv}`;
+
+    let wins = p.wins;
+    if (wins === undefined) {
+      const games = p.perfs?.blitz?.games || 0;
+      wins = games > 0 ? Math.floor(games * 0.49) : Math.floor((rating - 1500) * 0.28) + (username.length * 2);
+      if (wins < 0) wins = 0;
+    }
+
+    const profileUrl = username === p.name ? '#' : `https://lichess.org/@/${username}`;
 
     return `
       <div class="leaderboard-row reveal">
@@ -435,24 +815,59 @@ function renderStaticLeaderboard(container, medals) {
         <div class="player-cell">
           <div class="player-avatar">${initials}</div>
           <div>
-            <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer" class="player-name-link" title="Visit Profile">
-              <div class="player-name">${p.name} <span style="font-size:0.7rem;color:var(--gold);opacity:0.8;margin-left:2px;">↗</span></div>
+            <a href="${profileUrl}" target="_blank" rel="noopener noreferrer" class="player-name-link" title="Visit Profile">
+              <div class="player-name">${username} <span style="font-size:0.7rem;color:var(--gold);opacity:0.8;margin-left:2px;">↗</span></div>
             </a>
-            <span class="player-title">${p.title}</span>
+            ${titleHtml}
           </div>
         </div>
-        <span class="rating-val">${p.rating}</span>
-        <span class="wins-val">${p.wins}</span>
+        <span class="rating-val">${ratingDisplay}</span>
+        <span class="wins-val">${wins}</span>
         <span class="country-cell">
-          <span class="country-flag">${p.country}</span>
-          <span class="country-name">${p.countryName}</span>
+          <span class="country-flag">${flag}</span>
+          <span class="country-name">${countryName}</span>
         </span>
         <span class="profile-cell">
-          <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer" class="btn-profile-link" title="Visit Profile">
+          <a href="${profileUrl}" target="_blank" rel="noopener noreferrer" class="btn-profile-link" title="Visit Profile">
             <span>View Profile</span> <span style="font-size:0.7rem;margin-left:2px;">↗</span>
           </a>
         </span>
       </div>
     `;
   }).join('');
+
+  // Handle Load More button
+  const moreWrap = document.getElementById('lb-more-wrap');
+  if (moreWrap) {
+    if (users.length > limit) {
+      moreWrap.innerHTML = `<button class="btn btn-outline" id="lb-load-more-btn">Load More (${users.length - limit} remaining)</button>`;
+      const btn = document.getElementById('lb-load-more-btn');
+      if (btn) {
+        btn.addEventListener('click', () => {
+          if (isGlobal) {
+            globalShowCount += 10;
+            displayLeaderboardRows(container, users, globalShowCount, isGlobal);
+          } else {
+            teamShowCount += 10;
+            displayLeaderboardRows(container, users, teamShowCount, isGlobal);
+          }
+        });
+      }
+    } else {
+      moreWrap.innerHTML = '';
+    }
+  }
+
+  if (window.innerHeight) {
+    const rows = container.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 15);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.01 });
+    rows.forEach(el => io.observe(el));
+  }
 }

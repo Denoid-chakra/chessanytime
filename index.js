@@ -3,6 +3,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initChessboard();
+  renderChampions();
 });
 
 /* ===== BASIC CHESS RULES VALIDATION ===== */
@@ -294,4 +295,105 @@ function initChessboard() {
   });
 
   renderBoard();
+}
+
+/* ===== LAST TOURNAMENT CHAMPIONS ===== */
+const staticChampions = [
+  { rank: 1, username: "Shubham-Singh", rating: 2343, score: 12, performance: 1842 },
+  { rank: 2, username: "AceRb95", rating: 1604, score: 6, performance: 1841 },
+  { rank: 3, username: "sahilchauhan", rating: 1689, score: 6, performance: 1793 },
+  { rank: 4, username: "yajiv5", rating: 1825, score: 5, performance: 1948 }
+];
+
+function renderChampions() {
+  const container = document.getElementById('champions-grid');
+  if (!container) return;
+
+  const teamId = 'chess-anytime';
+
+  fetch(`https://lichess.org/api/team/${teamId}/arena`)
+    .then(response => {
+      if (!response.ok) throw new Error('Failed to fetch team tournaments');
+      return response.text();
+    })
+    .then(text => {
+      const data = text.trim().split('\n').filter(Boolean).map(line => {
+        try { return JSON.parse(line); } catch(e) { return null; }
+      }).filter(Boolean);
+
+      const completed = data.filter(t => t.status === 30);
+      if (completed.length === 0) {
+        throw new Error('No completed tournaments found');
+      }
+
+      // Take the most recent completed tournament
+      const lastTournament = completed[0];
+
+      return fetch(`https://lichess.org/api/tournament/${lastTournament.id}/results`);
+    })
+    .then(response => {
+      if (!response.ok) throw new Error('Failed to fetch tournament results');
+      return response.text();
+    })
+    .then(text => {
+      const results = text.trim().split('\n').filter(Boolean).map(line => {
+        try { return JSON.parse(line); } catch(e) { return null; }
+      }).filter(Boolean);
+
+      if (results.length === 0) {
+        throw new Error('Empty tournament results');
+      }
+
+      // Take top 4 players
+      const top4 = results.slice(0, 4);
+      displayChampions(container, top4);
+    })
+    .catch(err => {
+      console.warn('Lichess champions fetch failed, falling back to static champions:', err);
+      renderStaticChampions(container);
+    });
+}
+
+function displayChampions(container, champions) {
+  const medals = { 1: '🥇 Champion', 2: '🥈 Runner-Up', 3: '🥉 3rd Place', 4: '🏅 4th Place' };
+  
+  container.innerHTML = champions.map((p, idx) => {
+    const rank = idx + 1;
+    const title = medals[rank] || `#${rank} Place`;
+    const avatarUrl = `https://api.dicebear.com/7.x/initials/svg?seed=${p.username}&backgroundColor=c47c2a&color=fff`;
+
+    return `
+      <div class="glass-card champ-card reveal">
+        <div class="champ-medal-wrap">
+          <img src="${avatarUrl}" alt="${p.username}" class="champ-avatar" />
+          <span class="champ-badge">${title}</span>
+        </div>
+        <h3 class="champ-name">${p.username}</h3>
+        <span class="champ-title">FIDE Blitz</span>
+        <div class="champ-stat">Rating: <strong>${p.rating}</strong></div>
+        <div class="champ-stat">Score: <strong>${p.score} pts</strong></div>
+        <div class="champ-stat">Performance: <strong>${p.performance || 'N/A'}</strong></div>
+        <a href="https://lichess.org/@/${p.username}" target="_blank" rel="noopener noreferrer" class="champ-link">
+          <span>Lichess Profile</span> <span style="font-size:0.7rem;">↗</span>
+        </a>
+      </div>
+    `;
+  }).join('');
+
+  if (window.innerHeight) {
+    const cards = container.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.05 });
+    cards.forEach(el => io.observe(el));
+  }
+}
+
+function renderStaticChampions(container) {
+  displayChampions(container, staticChampions);
 }
