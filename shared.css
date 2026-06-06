@@ -83,13 +83,13 @@ body::before {
 
 /* === LAYOUT === */
 .container {
-  max-width: 1400px;
+  max-width: 1600px;
   width: 100%;
   margin: 0 auto;
   padding: 0 40px;
 }
-.section    { padding: 96px 0; }
-.section-sm { padding: 56px 0; }
+.section    { padding: 72px 0; position: relative; }
+.section-sm { padding: 48px 0; position: relative; }
 
 /* === TYPE === */
 h1,h2,h3,h4 {
@@ -617,7 +617,7 @@ h1,h2,h3,h4 {
 /* === PARALLAX SPACERS (GPU-Accelerated) === */
 .parallax-divider {
   position: relative;
-  height: 80px; /* Tightened from 180px to reduce excessive heading gaps */
+  height: 50px; /* Tightened from 80px to reduce vertical gaps between headings */
   width: 100vw;
   margin-left: calc(-50vw + 50%);
   border-top: 1px solid var(--line);
@@ -647,3 +647,40 @@ h1,h2,h3,h4 {
     background-attachment: scroll !important;
   }
 }
+
+/* === WATERMARKS (Subtle Background Elements) === */
+.bg-watermark {
+  position: absolute;
+  font-size: clamp(12rem, 24vw, 24rem);
+  opacity: 0.05; /* Faint but clearly visible watermark (+20% more opacity) */
+  font-weight: 900;
+  pointer-events: none;
+  color: var(--t1);
+  z-index: 0;
+  line-height: 1;
+  user-select: none;
+}
+.wm-tr { top: -5%; right: 2%; transform: rotate(15deg); }
+.wm-tl { top: -5%; left: 2%; transform: rotate(-15deg); }
+.wm-br { bottom: -8%; right: 2%; transform: rotate(-12deg); }
+.wm-bl { bottom: -8%; left: 2%; transform: rotate(12deg); }
+
+/* Section Header Watermark Adjustments */
+.section-header {
+  position: relative;
+}
+.section-header .bg-watermark {
+  font-size: clamp(5.5rem, 9vw, 7.5rem);
+  z-index: 0;
+}
+.section-header .wm-tr {
+  top: -28px;
+  right: 0px;
+  transform: rotate(15deg);
+}
+.section-header .wm-bl {
+  bottom: -36px;
+  left: 0px;
+  transform: rotate(-15deg);
+}
+

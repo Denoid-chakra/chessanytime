@@ -146,7 +146,8 @@ function initSharedParticles() {
 
   function createParticles() {
     particles = [];
-    const count = Math.min(Math.floor((width * height) / 12000), 85);
+    const maxParticles = width < 768 ? 35 : 60;
+    const count = Math.min(Math.floor((width * height) / 14000), maxParticles);
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * width,
@@ -170,9 +171,10 @@ function initSharedParticles() {
         const p2 = particles[j];
         const dx = p1.x - p2.x;
         const dy = p1.y - p2.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
+        const distSq = dx * dx + dy * dy;
 
-        if (dist < 120) {
+        if (distSq < 14400) { // 120 * 120
+          const dist = Math.sqrt(distSq);
           const alpha = (1 - dist / 120) * 0.28;
           ctx.strokeStyle = `rgba(196, 124, 42, ${alpha})`;
           ctx.beginPath();

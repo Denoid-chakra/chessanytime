@@ -394,6 +394,11 @@ function renderLeaderboard() {
               <span class="country-flag">${flag}</span>
               <span class="country-name">${countryName}</span>
             </span>
+            <span class="profile-cell">
+              <a href="https://lichess.org/@/${p.username}" target="_blank" rel="noopener noreferrer" class="btn-profile-link" title="Visit Lichess Profile">
+                <span>View Profile</span> <span style="font-size:0.7rem;margin-left:2px;">↗</span>
+              </a>
+            </span>
           </div>
         `;
       }).join('');
@@ -441,6 +446,11 @@ function renderStaticLeaderboard(container, medals) {
         <span class="country-cell">
           <span class="country-flag">${p.country}</span>
           <span class="country-name">${p.countryName}</span>
+        </span>
+        <span class="profile-cell">
+          <a href="https://lichess.org/" target="_blank" rel="noopener noreferrer" class="btn-profile-link" title="Visit Profile">
+            <span>View Profile</span> <span style="font-size:0.7rem;margin-left:2px;">↗</span>
+          </a>
         </span>
       </div>
     `;
