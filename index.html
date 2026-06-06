@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ChessAnytime — Master Chess. Elevate Your Mind.</title>
   <meta name="description" content="The science-backed chess learning platform. Master openings, tactics, strategy and endgames with Grandmaster-crafted courses and AI coaching." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="shared.css" />
   <link rel="stylesheet" href="index.css" />
 </head>
@@ -25,7 +28,6 @@
         <a href="about.html"       class="nav-link">About</a>
       </nav>
       <div class="nav-cta-group">
-        <button class="btn btn-ghost btn-sm">Sign In</button>
         <a href="courses.html" class="btn btn-cyan btn-sm">Get Started</a>
       </div>
       <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
@@ -39,7 +41,6 @@
     <a href="tournament.html" class="nav-link">Tournament</a>
     <a href="about.html"      class="nav-link">About</a>
     <div class="mobile-nav-actions">
-      <button class="btn btn-ghost btn-sm">Sign In</button>
       <a href="courses.html" class="btn btn-cyan btn-sm">Get Started</a>
     </div>
   </div>
@@ -140,42 +141,57 @@
         <h2 class="section-title">Built Different</h2>
         <p class="section-desc">We don't just teach chess. We engineer improvement using proven cognitive science.</p>
       </div>
-      <div class="features-grid">
-        <div class="glass-card feature-card reveal">
-          <div class="feat-icon-wrap"><span class="feat-icon">🧠</span></div>
-          <h3>Spaced Repetition</h3>
-          <p>Our AI schedules your reviews at scientifically optimal intervals so knowledge sticks for life.</p>
+      <div class="features-showcase">
+        <div class="features-visual reveal">
+          <div class="img-frame" style="height: 100%; min-height: 480px; position: relative;">
+            <img src="images/jeshoots-com-fzOITuS1DIQ-unsplash.jpg" alt="Chess Master in Deep Concentration" style="width:100%; height:100%; object-fit:cover;" loading="lazy" />
+            <div class="img-frame-corner-br"></div>
+            <div class="visual-badge">
+              <span class="badge badge-cyan">Cognitive Focus</span>
+            </div>
+          </div>
         </div>
-        <div class="glass-card feature-card reveal">
-          <div class="feat-icon-wrap"><span class="feat-icon">♟</span></div>
-          <h3>GM-Crafted Courses</h3>
-          <p>Learn from 150+ Grandmasters and International Masters with decades of over-the-board experience.</p>
-        </div>
-        <div class="glass-card feature-card reveal">
-          <div class="feat-icon-wrap"><span class="feat-icon">🤖</span></div>
-          <h3>AI Coach</h3>
-          <p>Get instant, personal feedback from our AI trained on millions of master-level games.</p>
-        </div>
-        <div class="glass-card feature-card reveal">
-          <div class="feat-icon-wrap"><span class="feat-icon">🎯</span></div>
-          <h3>Adaptive Puzzles</h3>
-          <p>Thousands of puzzles precisely calibrated to your current strength to keep you in flow.</p>
-        </div>
-        <div class="glass-card feature-card reveal">
-          <div class="feat-icon-wrap"><span class="feat-icon">🏆</span></div>
-          <h3>Live Tournaments</h3>
-          <p>Compete in weekly online tournaments. Earn trophies and climb the global leaderboard.</p>
-        </div>
-        <div class="glass-card feature-card reveal">
-          <div class="feat-icon-wrap"><span class="feat-icon">📊</span></div>
-          <h3>Deep Analytics</h3>
-          <p>Identify your blind spots with detailed game analysis and personalized improvement reports.</p>
+        <div class="features-content">
+          <div class="features-grid">
+            <div class="glass-card feature-card reveal">
+              <div class="feat-icon-wrap"><span class="feat-icon">🧠</span></div>
+              <h3>Spaced Repetition</h3>
+              <p>Our AI schedules your reviews at scientifically optimal intervals so knowledge sticks for life.</p>
+            </div>
+            <div class="glass-card feature-card reveal">
+              <div class="feat-icon-wrap"><span class="feat-icon">♟</span></div>
+              <h3>GM-Crafted Courses</h3>
+              <p>Learn from 150+ Grandmasters and International Masters with decades of over-the-board experience.</p>
+            </div>
+            <div class="glass-card feature-card reveal">
+              <div class="feat-icon-wrap"><span class="feat-icon">🤖</span></div>
+              <h3>AI Coach</h3>
+              <p>Get instant, personal feedback from our AI trained on millions of master-level games.</p>
+            </div>
+            <div class="glass-card feature-card reveal">
+              <div class="feat-icon-wrap"><span class="feat-icon">🎯</span></div>
+              <h3>Adaptive Puzzles</h3>
+              <p>Thousands of puzzles precisely calibrated to your current strength to keep you in flow.</p>
+            </div>
+            <div class="glass-card feature-card reveal">
+              <div class="feat-icon-wrap"><span class="feat-icon">🏆</span></div>
+              <h3>Live Tournaments</h3>
+              <p>Compete in weekly online tournaments. Earn trophies and climb the global leaderboard.</p>
+            </div>
+            <div class="glass-card feature-card reveal">
+              <div class="feat-icon-wrap"><span class="feat-icon">📊</span></div>
+              <h3>Deep Analytics</h3>
+              <p>Identify your blind spots with detailed game analysis and personalized improvement reports.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="divider"></div>
+  <div class="parallax-divider">
+    <div class="parallax-bg" style="background-image: url('images/jani-kaasinen-7VGzV09YnvA-unsplash.jpg');"></div>
+  </div>
 
   <!-- ===== COURSES PREVIEW ===== -->
   <section class="section">
@@ -189,7 +205,7 @@
         <div class="glass-card course-card reveal">
           <div class="course-img">
             <div class="img-frame" style="height:160px;">
-              <img src="images/felix-mittermeier-nAjil1z3eLk-unsplash.jpg" alt="The Italian Game Masterclass" />
+              <img src="images/felix-mittermeier-nAjil1z3eLk-unsplash.jpg" alt="The Italian Game Masterclass" loading="lazy" />
               <div class="img-frame-corner-br"></div>
             </div>
             <span class="badge badge-green" style="position:absolute;top:12px;left:12px;">Beginner</span>
@@ -208,7 +224,7 @@
         <div class="glass-card course-card highlight-course reveal">
           <div class="course-img">
             <div class="img-frame" style="height:160px;">
-              <img src="images/florian-cordier-zOTpWmLyxdU-unsplash.jpg" alt="Rook Endgames Complete Guide" />
+              <img src="images/florian-cordier-zOTpWmLyxdU-unsplash.jpg" alt="Rook Endgames Complete Guide" loading="lazy" />
               <div class="img-frame-corner-br"></div>
             </div>
             <span class="badge badge-orange" style="position:absolute;top:12px;left:12px;">Intermediate</span>
@@ -228,7 +244,7 @@
         <div class="glass-card course-card reveal">
           <div class="course-img">
             <div class="img-frame" style="height:160px;">
-              <img src="images/konstantinos-papadopoulos-IMOg9ErOOsU-unsplash.jpg" alt="Positional Chess Mastery" />
+              <img src="images/konstantinos-papadopoulos-IMOg9ErOOsU-unsplash.jpg" alt="Positional Chess Mastery" loading="lazy" />
               <div class="img-frame-corner-br"></div>
             </div>
             <span class="badge badge-red" style="position:absolute;top:12px;left:12px;">Advanced</span>
@@ -250,7 +266,9 @@
     </div>
   </section>
 
-  <div class="divider"></div>
+  <div class="parallax-divider">
+    <div class="parallax-bg" style="background-image: url('images/randy-fath-G1yhU1Ej-9A-unsplash.jpg');"></div>
+  </div>
 
   <!-- ===== TESTIMONIALS ===== -->
   <section class="section">
@@ -264,7 +282,9 @@
           <div class="stars">★★★★★</div>
           <p>"Went from 1200 to 1700 in 6 months. The spaced repetition system is genuinely transformative. Nothing else comes close."</p>
           <div class="testi-author">
-            <div class="testi-avatar">AK</div>
+            <div class="testi-avatar">
+              <img src="images/randy-fath-G1yhU1Ej-9A-unsplash.jpg" alt="Arjun Kumar" loading="lazy" />
+            </div>
             <div>
               <div class="testi-name">Arjun Kumar</div>
               <div class="testi-rating">Rating: 1,742</div>
@@ -275,7 +295,9 @@
           <div class="stars">★★★★★</div>
           <p>"The GM courses feel like having a personal tutor. My opening preparation has completely transformed. Absolutely worth it."</p>
           <div class="testi-author">
-            <div class="testi-avatar">SL</div>
+            <div class="testi-avatar">
+              <img src="images/jani-kaasinen-7VGzV09YnvA-unsplash.jpg" alt="Sophie Laurent" loading="lazy" />
+            </div>
             <div>
               <div class="testi-name">Sophie Laurent</div>
               <div class="testi-rating">Rating: 2,104</div>
@@ -286,7 +308,9 @@
           <div class="stars">★★★★★</div>
           <p>"Best chess learning platform, full stop. The tournament feature keeps me motivated. I play every weekend now."</p>
           <div class="testi-author">
-            <div class="testi-avatar">MO</div>
+            <div class="testi-avatar">
+              <img src="images/mitchell-johnson-CZRNxAIYLzI-unsplash.jpg" alt="Marcus Osei" loading="lazy" />
+            </div>
             <div>
               <div class="testi-name">Marcus Osei</div>
               <div class="testi-rating">Rating: 1,921</div>
@@ -302,12 +326,20 @@
     <div class="container">
       <div class="cta-box reveal">
         <div class="cta-glow"></div>
-        <div class="cta-inner">
-          <h2>Ready to Transform Your Chess?</h2>
-          <p>Join 500,000+ players. Free forever for core features. No credit card required.</p>
-          <div class="cta-actions">
-            <a href="courses.html" class="btn btn-cyan btn-lg">Start for Free</a>
-            <a href="tournament.html" class="btn btn-outline btn-lg">View Tournaments</a>
+        <div class="cta-split">
+          <div class="cta-content">
+            <h2>Ready to Transform Your Chess?</h2>
+            <p>Join 500,000+ players worldwide. Free forever for core features. Start your journey with Grandmaster instruction and AI coaching today.</p>
+            <div class="cta-actions">
+              <a href="courses.html" class="btn btn-cyan btn-lg">Start for Free</a>
+              <a href="tournament.html" class="btn btn-outline btn-lg">View Tournaments</a>
+            </div>
+          </div>
+          <div class="cta-visual">
+            <div class="cta-img-frame">
+              <img src="images/mitchell-johnson-CZRNxAIYLzI-unsplash.jpg" alt="Chess Tournament Board" loading="lazy" />
+              <div class="cta-img-overlay"></div>
+            </div>
           </div>
         </div>
       </div>

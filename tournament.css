@@ -367,6 +367,16 @@
   color: var(--t1);
   border: 1px solid var(--line);
 }
+.player-name-link {
+  text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  transition: color var(--t);
+}
+.player-name-link:hover .player-name {
+  color: var(--gold);
+}
 .player-name {
   font-size: 0.88rem;
   font-weight: 600;
@@ -423,4 +433,10 @@
     grid-template-columns: 50px 2.5fr 1.2fr;
   }
   .wins-val, .lb-header span:nth-child(4) { display: none; }
+}
+
+/* Spin Animation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }

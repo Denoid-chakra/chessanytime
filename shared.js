@@ -119,3 +119,98 @@ function toast(msg) {
     setTimeout(() => t.remove(), 300);
   }, 3000);
 }
+
+/* ===== SHARED HERO PARTICLES (Parrot OS inspired) ===== */
+document.addEventListener('DOMContentLoaded', () => {
+  initSharedParticles();
+});
+
+function initSharedParticles() {
+  const canvas = document.getElementById('hero-particles');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let width = 0;
+  let height = 0;
+  let isAnimating = false;
+
+  function resize() {
+    const parent = canvas.parentElement;
+    width = parent.clientWidth;
+    height = parent.clientHeight;
+    canvas.width = width;
+    canvas.height = height;
+    createParticles();
+  }
+
+  function createParticles() {
+    particles = [];
+    const count = Math.min(Math.floor((width * height) / 12000), 85);
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        radius: Math.random() * 2.5 + 1.2,
+        color: 'rgba(196, 124, 42, 0.65)'
+      });
+    }
+  }
+
+  function animate() {
+    if (!isAnimating) return; // Halt loop if off-screen
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.lineWidth = 0.6;
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const p1 = particles[i];
+        const p2 = particles[j];
+        const dx = p1.x - p2.x;
+        const dy = p1.y - p2.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 120) {
+          const alpha = (1 - dist / 120) * 0.28;
+          ctx.strokeStyle = `rgba(196, 124, 42, ${alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    particles.forEach(p => {
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > width) p.vx *= -1;
+      if (p.y < 0 || p.y > height) p.vy *= -1;
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  // Optimize animation: run only when canvas is visible
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const wasAnimating = isAnimating;
+      isAnimating = entry.isIntersecting;
+      if (isAnimating && !wasAnimating) {
+        animate(); // Resume animation loop
+      }
+    });
+  }, { threshold: 0.05 });
+  observer.observe(canvas);
+
+  window.addEventListener('resize', resize);
+  resize();
+}

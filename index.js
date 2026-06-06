@@ -2,87 +2,8 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
-  initParticles();
   initChessboard();
 });
-
-/* ===== HERO PARTICLES (Parrot OS inspired) ===== */
-function initParticles() {
-  const canvas = document.getElementById('hero-particles');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  let particles = [];
-  let width = 0;
-  let height = 0;
-
-  function resize() {
-    const parent = canvas.parentElement;
-    width = parent.clientWidth;
-    height = parent.clientHeight;
-    canvas.width = width;
-    canvas.height = height;
-    createParticles();
-  }
-
-  function createParticles() {
-    particles = [];
-    const count = Math.min(Math.floor((width * height) / 12000), 85);
-    for (let i = 0; i < count; i++) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        radius: Math.random() * 2.5 + 1.2,
-        color: 'rgba(196, 124, 42, 0.65)'
-      });
-    }
-  }
-
-  function animate() {
-    ctx.clearRect(0, 0, width, height);
-
-    ctx.lineWidth = 0.6;
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const p1 = particles[i];
-        const p2 = particles[j];
-        const dx = p1.x - p2.x;
-        const dy = p1.y - p2.y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < 120) {
-          const alpha = (1 - dist / 120) * 0.28;
-          ctx.strokeStyle = `rgba(196, 124, 42, ${alpha})`;
-          ctx.beginPath();
-          ctx.moveTo(p1.x, p1.y);
-          ctx.lineTo(p2.x, p2.y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    particles.forEach(p => {
-      ctx.fillStyle = p.color;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-      ctx.fill();
-
-      p.x += p.vx;
-      p.y += p.vy;
-
-      if (p.x < 0 || p.x > width) p.vx *= -1;
-      if (p.y < 0 || p.y > height) p.vy *= -1;
-    });
-
-    requestAnimationFrame(animate);
-  }
-
-  window.addEventListener('resize', resize);
-  resize();
-  animate();
-}
 
 /* ===== BASIC CHESS RULES VALIDATION ===== */
 function isValidMove(pieceVal, startIdx, endIdx, boardState) {
@@ -251,8 +172,13 @@ function initChessboard() {
           piece.style.top = e.clientY + 'px';
           piece.classList.add('dragging');
 
-          // Append directly to body to escape parent coordinate system clips
-          document.body.appendChild(piece);
+          // Under browser native fullscreen, we MUST append to the fullscreened element (boardContainer) to be in the browser's top layer.
+          // Under normal flow, appending to document.body avoids boundary clipping.
+          const isExpanded = boardContainer.classList.contains('expanded') || 
+                            document.fullscreenElement || 
+                            document.webkitFullscreenElement;
+          const dragParent = isExpanded ? boardContainer : document.body;
+          dragParent.appendChild(piece);
 
           function onPointerMove(moveEvent) {
             piece.style.left = moveEvent.clientX + 'px';
@@ -269,7 +195,7 @@ function initChessboard() {
             piece.style.left = '';
             piece.style.top = '';
             
-            // Remove floating element from body
+            // Remove floating element
             piece.remove();
 
             const targetElem = document.elementFromPoint(upEvent.clientX, upEvent.clientY);
@@ -290,6 +216,12 @@ function initChessboard() {
                     window.toast(`${pieceVal.toUpperCase()} moved to ${files[targetIndex % 8]}${ranks[Math.floor(targetIndex / 8)]}`);
                   }
                 } else {
+                  // Flash target square red to show visual rule check validation
+                  targetSquare.classList.add('illegal-flash');
+                  setTimeout(() => {
+                    targetSquare.classList.remove('illegal-flash');
+                  }, 500);
+
                   if (window.toast) {
                     window.toast('Illegal Chess Move! ✕');
                   }
@@ -319,6 +251,7 @@ function initChessboard() {
   }
 
   function setFullscreenState(isExpanded) {
+    document.body.classList.toggle('board-expanded', isExpanded);
     if (isExpanded) {
       boardContainer.classList.add('expanded');
       if (backBtn) backBtn.style.display = 'flex';
